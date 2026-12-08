@@ -1,0 +1,58 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand-50: #eef7f6;
+  --color-brand-100: #d5ecea;
+  --color-brand-500: #14857a;
+  --color-brand-600: #0f6e65;
+  --color-brand-700: #0c5851;
+  --color-ink: #1f2a2e;
+  --color-muted: #6b7680;
+  --color-line: #e3e7ea;
+  --color-paper: #f6f4ef;
+  --font-sans: var(--font-body), system-ui, sans-serif;
+  --font-serif: var(--font-read), Georgia, serif;
+}
+
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+}
+
+@utility box {
+  @apply rounded-lg border border-line bg-white;
+}
+
+@utility btn {
+  @apply inline-flex items-center justify-center gap-1.5 rounded-md px-3.5 py-2 text-sm font-medium transition disabled:opacity-50;
+}
+@utility btn-primary {
+  @apply btn bg-brand-600 text-white hover:bg-brand-700;
+}
+@utility btn-ghost {
+  @apply btn border border-line bg-white text-ink hover:border-brand-500 hover:text-brand-600;
+}
+@utility btn-danger {
+  @apply btn bg-red-600 text-white hover:bg-red-700;
+}
+@utility input {
+  @apply w-full rounded-md border border-line bg-white text-ink px-3 py-2 text-sm outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-100;
+}
+@utility label {
+  @apply mb-1 block text-sm font-medium;
+}
+@utility section-title {
+  @apply flex items-center gap-2 border-b-2 border-brand-600 pb-1.5 text-base font-bold uppercase tracking-wide text-brand-700;
+}
+@utility tag {
+  @apply inline-block rounded px-1.5 py-0.5 text-[11px] font-semibold uppercase;
+}
+
+/* Trang đọc */
+.reader[data-theme="dark"] { --r-bg: #1c1d1f; --r-fg: #c9c9c9; --r-box: #26272a; }
+.reader[data-theme="sepia"] { --r-bg: #f3e9d2; --r-fg: #3b3125; --r-box: #fbf4e2; }
+.reader[data-theme="light"] { --r-bg: #f6f4ef; --r-fg: #1f2a2e; --r-box: #ffffff; }
+.reader[data-theme="green"] { --r-bg: #dcebd8; --r-fg: #233024; --r-box: #eaf4e7; }
+.reader { background: var(--r-bg); color: var(--r-fg); }
+.reader .reader-box { background: var(--r-box); }
+.chapter-content p { margin-bottom: 1em; }
