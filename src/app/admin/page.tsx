@@ -36,7 +36,7 @@ export default async function Page() {
       <section className="box p-4">
         <h2 className="section-title mb-2">Truyện chờ duyệt ({pending.length})</h2>
         {pending.length ? (
-          <table className="w-full text-sm"><tbody className="divide-y divide-line">{pending.map((s) => <AdminStoryRow key={s.id} s={s} />)}</tbody></table>
+          <table className="table-cards w-full text-sm"><tbody className="divide-y divide-line">{pending.map((s) => <AdminStoryRow key={s.id} s={s} />)}</tbody></table>
         ) : (
           <p className="py-6 text-center text-muted">Không có truyện nào chờ duyệt.</p>
         )}

@@ -15,11 +15,11 @@ export default async function AdminLayout({ children }: { children: React.ReactN
   await requireUser("ADMIN", "/admin");
   return (
     <div className="mx-auto max-w-6xl px-4 py-6">
-      <nav className="mb-4 flex flex-wrap gap-2">
+      <nav className="-mx-4 mb-4 flex gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0">
         {TABS.map((t) => (
-          <Link key={t.href} href={t.href} className="btn-ghost">{t.label}</Link>
+          <Link key={t.href} href={t.href} className="btn-ghost shrink-0 whitespace-nowrap">{t.label}</Link>
         ))}
-        <Link href="/quan-ly/truyen/moi" className="btn-primary ml-auto">+ Đăng truyện</Link>
+        <Link href="/quan-ly/truyen/moi" className="btn-primary ml-auto shrink-0 whitespace-nowrap">+ Đăng truyện</Link>
       </nav>
       {children}
     </div>

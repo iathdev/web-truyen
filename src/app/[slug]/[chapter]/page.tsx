@@ -68,7 +68,7 @@ export default async function ChapterPage({ params }: Props) {
         <div className="my-5"><ChapterNav {...navProps} keyboard /></div>
         <hr className="opacity-20" />
         <article
-          className="chapter-content my-6 text-justify"
+          className="chapter-content my-6"
           style={{ fontSize: "var(--reader-size)", lineHeight: "var(--reader-line)", fontFamily: "var(--reader-font)" }}
         >
           {paragraphs.map((p, i) => (

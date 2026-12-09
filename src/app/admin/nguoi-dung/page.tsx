@@ -26,7 +26,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ q
         <button className="btn-primary">Tìm</button>
       </form>
       <div className="overflow-x-auto">
-        <table className="w-full text-sm">
+        <table className="table-cards w-full text-sm">
           <thead className="border-b border-line text-left text-muted">
             <tr><th className="py-2">Người dùng</th><th>Vai trò</th><th className="text-right">Truyện</th><th className="text-right">B.luận</th><th className="text-right">Tham gia</th><th></th></tr>
           </thead>
@@ -50,10 +50,10 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ q
                     </div>
                   )}
                 </td>
-                <td className="text-right">{u._count.stories}</td>
-                <td className="text-right">{u._count.comments}</td>
-                <td className="text-right text-muted">{timeAgo(u.createdAt)}</td>
-                <td className="pl-3 text-right">
+                <td className="text-right" data-label="Truyện">{u._count.stories}</td>
+                <td className="text-right" data-label="B.luận">{u._count.comments}</td>
+                <td className="text-right text-muted" data-label="Tham gia">{timeAgo(u.createdAt)}</td>
+                <td className="cell-actions pl-3 text-right">
                   {u.id !== me?.id && (
                     <form action={toggleBan.bind(null, u.id)}>
                       <button className={`text-xs ${u.banned ? "text-brand-600" : "text-red-600"} hover:underline`}>{u.banned ? "Mở khóa" : "Khóa"}</button>

@@ -21,7 +21,7 @@ export default async function Page() {
           <Link href="/quan-ly/truyen/moi" className="btn-primary ml-auto">+ Đăng truyện mới</Link>
         </div>
         <div className="mt-4 overflow-x-auto">
-          <table className="w-full text-sm">
+          <table className="table-cards w-full text-sm">
             <thead className="border-b border-line text-left text-muted">
               <tr>
                 <th className="py-2">Tên truyện</th>
@@ -39,10 +39,10 @@ export default async function Page() {
                   <td className="py-2 pr-2 font-medium"><Link href={`/${s.slug}`} className="hover:text-brand-600">{s.title}</Link></td>
                   <td><ModerationBadge m={s.moderation} /></td>
                   <td>{s.status === "COMPLETED" ? "Hoàn thành" : "Đang ra"}</td>
-                  <td className="text-right">{s.chapterCount}</td>
-                  <td className="text-right">{s.views}</td>
-                  <td className="text-right text-muted">{timeAgo(s.updatedAt)}</td>
-                  <td className="whitespace-nowrap pl-3 text-right">
+                  <td className="text-right" data-label="Chương">{s.chapterCount}</td>
+                  <td className="text-right" data-label="Xem">{s.views}</td>
+                  <td className="text-right text-muted" data-label="Sửa">{timeAgo(s.updatedAt)}</td>
+                  <td className="cell-actions whitespace-nowrap pl-3 text-right">
                     <Link href={`/quan-ly/truyen/${s.id}`} className="text-brand-600 hover:underline">Quản lý</Link>
                     {" · "}
                     <Link href={`/quan-ly/truyen/${s.id}/chuong/moi`} className="text-brand-600 hover:underline">+ Chương</Link>

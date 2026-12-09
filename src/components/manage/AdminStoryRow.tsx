@@ -15,9 +15,9 @@ export default function AdminStoryRow({
         <p className="text-xs text-muted">{s.author.name} · đăng bởi {s.uploader.displayName}</p>
       </td>
       <td><ModerationBadge m={s.moderation} /></td>
-      <td className="text-right">{s.chapterCount}</td>
-      <td className="text-right">{s.views}</td>
-      <td className="whitespace-nowrap pl-3 text-right text-sm">
+      <td className="text-right" data-label="Chương">{s.chapterCount}</td>
+      <td className="text-right" data-label="Xem">{s.views}</td>
+      <td className="cell-actions whitespace-nowrap pl-3 text-right text-sm">
         <div className="flex flex-wrap justify-end gap-1">
           {s.moderation !== "APPROVED" && (
             <form action={setModeration.bind(null, s.id, "APPROVED")}><button className="btn-primary px-2 py-1 text-xs">Duyệt</button></form>

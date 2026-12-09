@@ -38,7 +38,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ q
         <button className="btn-primary">Lọc</button>
         <span className="ml-auto self-center text-sm text-muted">{total} truyện</span>
       </form>
-      <table className="w-full text-sm">
+      <table className="table-cards w-full text-sm">
         <thead className="border-b border-line text-left text-muted">
           <tr><th className="py-2">Truyện</th><th>Duyệt</th><th className="text-right">Chương</th><th className="text-right">Xem</th><th></th></tr>
         </thead>

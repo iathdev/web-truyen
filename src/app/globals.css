@@ -56,3 +56,16 @@ body {
 .reader { background: var(--r-bg); color: var(--r-fg); }
 .reader .reader-box { background: var(--r-box); }
 .chapter-content p { margin-bottom: 1em; }
+@media (min-width: 640px) { .chapter-content { text-align: justify; } }
+
+/* Bảng → thẻ trên điện thoại */
+@media (max-width: 639px) {
+  .table-cards, .table-cards tbody { display: block; }
+  .table-cards thead { display: none; }
+  .table-cards tr { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem 0.9rem; padding: 0.75rem 0; border-bottom: 1px solid var(--color-line); }
+  .table-cards td:not(.hidden) { display: block; padding: 0 !important; text-align: left !important; }
+  .table-cards td:first-child { width: 100%; }
+  .table-cards td.cell-actions { width: 100%; white-space: normal; }
+  .table-cards td.cell-actions > div { justify-content: flex-start; }
+  .table-cards td[data-label]::before { content: attr(data-label) " "; color: var(--color-muted); font-size: 0.75rem; }
+}

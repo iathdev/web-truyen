@@ -31,18 +31,18 @@ export default function ChapterNav({
     return () => window.removeEventListener("keydown", onKey);
   }, [keyboard, prev, next, slug, router]);
 
-  const btn = "btn-primary min-w-28";
+  const btn = "btn-primary shrink-0 px-3 sm:min-w-28";
   return (
-    <div className="flex flex-wrap items-center justify-center gap-2">
+    <div className="flex items-center justify-center gap-2">
       {prev ? (
-        <Link href={`/${slug}/chuong-${prev}`} className={btn}>‹ Chương trước</Link>
+        <Link href={`/${slug}/chuong-${prev}`} className={btn}>‹<span className="hidden sm:inline"> Chương trước</span></Link>
       ) : (
-        <span className={`${btn} pointer-events-none opacity-40`}>‹ Chương trước</span>
+        <span className={`${btn} pointer-events-none opacity-40`}>‹<span className="hidden sm:inline"> Chương trước</span></span>
       )}
       <select
         value={current}
         onChange={(e) => router.push(`/${slug}/chuong-${e.target.value}`)}
-        className="input w-auto max-w-56 text-ink"
+        className="input min-w-0 flex-1 text-ink sm:w-auto sm:max-w-56 sm:flex-none"
         aria-label="Chọn chương"
       >
         {chapters.map((c) => (
@@ -52,9 +52,9 @@ export default function ChapterNav({
         ))}
       </select>
       {next ? (
-        <Link href={`/${slug}/chuong-${next}`} className={btn}>Chương sau ›</Link>
+        <Link href={`/${slug}/chuong-${next}`} className={btn}><span className="hidden sm:inline">Chương sau </span>›</Link>
       ) : (
-        <span className={`${btn} pointer-events-none opacity-40`}>Chương sau ›</span>
+        <span className={`${btn} pointer-events-none opacity-40`}><span className="hidden sm:inline">Chương sau </span>›</span>
       )}
     </div>
   );

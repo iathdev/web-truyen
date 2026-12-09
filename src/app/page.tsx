@@ -19,6 +19,10 @@ export default async function HomePage() {
     listStories({ orderBy: { lastChapterAt: "desc" }, perPage: 15 }),
     listStories({ where: { status: "COMPLETED" }, orderBy: { lastChapterAt: "desc" }, perPage: 12 }),
   ]);
+  // Chưa có truyện nào được đặt hot thì lấy truyện xem nhiều nhất
+  const hotStories = hot.length
+    ? hot
+    : await prisma.story.findMany({ where: published, orderBy: { views: "desc" }, take: 12, select: storyListSelect });
   const latestChapters = await getLatestChapters(latest.items.map((s) => s.id));
 
   return (
@@ -30,7 +34,7 @@ export default async function HomePage() {
           🔥 Truyện hot
           <Link href="/danh-sach/truyen-hot" className="ml-auto text-xs font-normal normal-case">Xem tất cả ›</Link>
         </h2>
-        <StoryGrid stories={hot} />
+        <StoryGrid stories={hotStories} />
       </section>
 
       <div className="grid gap-6 lg:grid-cols-[1fr_300px]">
