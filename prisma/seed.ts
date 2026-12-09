@@ -5,11 +5,11 @@ import { toSlug, toSearchKey } from "../src/lib/slug";
 
 const prisma = new PrismaClient();
 
-// Tài khoản thử (chỉ dùng trên máy dev):
+// Admin lấy mật khẩu từ ADMIN_PASSWORD trong .env. Truyện mẫu chỉ tạo khi SEED_SAMPLE=1.
+const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD;
+if (!ADMIN_PASSWORD || ADMIN_PASSWORD.length < 12) throw new Error("Đặt ADMIN_PASSWORD (≥12 ký tự) trong .env trước khi seed");
 const TEST_USERS: { username: string; password: string; role: Role; displayName: string }[] = [
-  { username: "admin", password: "admin123", role: "ADMIN", displayName: "Quản trị viên" },
-  { username: "uploader", password: "uploader123", role: "UPLOADER", displayName: "Người đăng truyện" },
-  { username: "docgia", password: "docgia123", role: "READER", displayName: "Độc giả" },
+  { username: "admin", password: ADMIN_PASSWORD, role: "ADMIN", displayName: "Quản trị viên" },
 ];
 
 const GENRES = [
@@ -67,7 +67,7 @@ async function main() {
       },
     });
   }
-  const uploader = await prisma.user.findUniqueOrThrow({ where: { username: "uploader" } });
+  const uploader = await prisma.user.findUniqueOrThrow({ where: { username: "admin" } });
 
   for (const name of GENRES) {
     await prisma.genre.upsert({
@@ -78,7 +78,7 @@ async function main() {
   }
   const genres = await prisma.genre.findMany();
 
-  if ((await prisma.story.count()) > 0) {
+  if (process.env.SEED_SAMPLE !== "1" || (await prisma.story.count()) > 0) {
     console.log("Đã có truyện, bỏ qua phần tạo truyện mẫu.");
     return;
   }

@@ -9,11 +9,18 @@ npm install
 docker compose up -d          # Postgres ở cổng 5433
 npx prisma migrate dev        # tạo bảng
 npm run db:seed               # dữ liệu mẫu (truyện giả) + tài khoản thử
-npm run dev                   # http://localhost:3000
+npm run dev                   # http://localhost:3418
 ```
 
-Tài khoản thử được tạo trong `prisma/seed.ts` (mảng `TEST_USERS`): một admin, một người đăng truyện, một độc giả.
-Chỉ dùng trên máy dev, hãy đổi/xóa trước khi đưa lên mạng.
+Tài khoản admin: tên đăng nhập `admin`, mật khẩu là `ADMIN_PASSWORD` trong `.env`.
+Muốn có 30 truyện giả để thử giao diện: `SEED_SAMPLE=1 npm run db:seed` (đừng làm trên bản đang chạy thật).
+
+## Bản đang chạy thật (https://truyen.iamthai.site)
+
+- Web production chạy cổng **3417** (`npm start`), bản dev chạy cổng **3418** (`npm run dev`).
+- Web chạy nền bằng launchd: `~/Library/LaunchAgents/site.iamthai.web-truyen.plist`, log ở `logs/web.log`.
+- Cloudflare Tunnel `web-truyen` (cấu hình `~/.cloudflared/web-truyen.yml`) chạy bằng `~/Library/LaunchAgents/site.iamthai.web-truyen-tunnel.plist`.
+- Cập nhật code: `npm run build` rồi `launchctl kickstart -k gui/$(id -u)/site.iamthai.web-truyen`.
 
 ## Tính năng
 

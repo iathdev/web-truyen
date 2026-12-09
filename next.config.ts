@@ -2,7 +2,10 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   experimental: {
-    serverActions: { bodySizeLimit: "25mb" },
+    serverActions: {
+      bodySizeLimit: "25mb",
+      allowedOrigins: ["truyen.iamthai.site"],
+    },
   },
   images: { unoptimized: true },
 };
